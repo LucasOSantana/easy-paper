@@ -23,6 +23,7 @@ A lightweight, local-first, instant wallpaper selector for Windows, inspired by 
 - **Online Wallpaper Search**: From **Settings > Online Sources**, search and download straight into your folder from:
   - [Wallhaven](https://wallhaven.cc): works right away, filtering by sorting, aspect ratio and your screen resolution.
   - [Unsplash](https://unsplash.com) and [Pexels](https://www.pexels.com): use your own free API key (see [Online Sources](#online-sources)).
+- **Accent Color from Wallpaper**: Let Windows pick its accent color (Start, taskbar, window borders) from the current wallpaper and update it every time the wallpaper changes. Turn it on in **Settings > Appearance**; turning it off keeps the last color picked.
 - **Transparent Taskbar (Windows 11)**: Removes the taskbar background so your wallpaper shows through, similar to TranslucentTB. Reverted when Easy Paper quits.
 - **In-App Updates**: Checks for a new version once when the app starts (or manually with **Check for updates**). When one is out, **Install & restart** in the Settings sidebar downloads it, verifies its signature and installs it, no manual download needed.
 - **English & Portuguese**: The whole app (selector, Settings, tray menu and messages) is available in English and Brazilian Portuguese. By default it follows the Windows display language; change it in **Settings > Appearance**.
@@ -106,6 +107,7 @@ Everything is saved in a `config.json` file on your machine:
 | `shortcut` | `string` | `"super+j"` | Global hotkey combination to toggle the window (e.g. `alt+space`, `ctrl+shift+p`, `super+w`). |
 | `images_path` | `string` | `Pictures\Easy paper` | Absolute path to the folder containing your wallpapers (`.png`, `.jpg`, `.jpeg`, `.webp`, `.bmp`). |
 | `taskbar_transparent` | `boolean` | `false` | Makes the Windows 11 taskbar transparent. Toggle it from **Settings > Taskbar**. |
+| `accent_from_wallpaper` | `boolean` | `false` | Lets Windows pick its accent color from the wallpaper. Toggle it from **Settings > Appearance**. |
 | `auto_rotate.enabled` | `boolean` | `false` | Turns automatic rotation on. Configure it from **Settings > Wallpapers**. |
 | `auto_rotate.trigger` | `string` | `"interval"` | `"interval"` to change every `interval_minutes`, or `"on_startup"` to change once each time Windows starts. |
 | `auto_rotate.interval_minutes` | `number` | `180` | Minutes between changes, from `5` to `10080` (7 days). |

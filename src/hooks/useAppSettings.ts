@@ -10,6 +10,7 @@ export function useAppSettings() {
     shortcut: "super+j",
     images_path: "",
     taskbar_transparent: false,
+    accent_from_wallpaper: false,
     auto_rotate: {
       enabled: false,
       trigger: "interval",
@@ -25,6 +26,7 @@ export function useAppSettings() {
   const [loading, setLoading] = useState(true);
   const [taskbarUpdating, setTaskbarUpdating] = useState(false);
   const [autoRotateUpdating, setAutoRotateUpdating] = useState(false);
+  const [accentUpdating, setAccentUpdating] = useState(false);
   const [feedback, setFeedback] = useState<FeedbackState | null>(null);
   const { m } = useI18n();
   // Read through a ref so callbacks keep a stable identity across language changes.
@@ -109,6 +111,20 @@ export function useAppSettings() {
     }
   };
 
+  const changeAccentFromWallpaper = async (enabled: boolean) => {
+    try {
+      setAccentUpdating(true);
+      const updated = await TauriService.setAccentFromWallpaper(enabled);
+      setConfig(updated);
+      showFeedback("success", enabled ? fb().accentOn : fb().accentOff);
+    } catch (err) {
+      console.error(err);
+      showFeedback("error", typeof err === "string" ? err : fb().accentFailed);
+    } finally {
+      setAccentUpdating(false);
+    }
+  };
+
   const changeAutoRotate = async (settings: AutoRotateConfig) => {
     const wasEnabled = config.auto_rotate.enabled;
     try {
@@ -164,11 +180,13 @@ export function useAppSettings() {
     loading,
     taskbarUpdating,
     autoRotateUpdating,
+    accentUpdating,
     feedback,
     showFeedback,
     changeFolder,
     changeShortcut,
     changeTaskbarTransparent,
+    changeAccentFromWallpaper,
     changeAutoRotate,
     changeLanguage,
     openFolderExplorer,

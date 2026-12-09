@@ -5,6 +5,7 @@ pub mod window_service;
 pub mod shortcut_service;
 pub mod autostart_service;
 pub mod taskbar_service;
+pub mod accent_service;
 pub mod http_client;
 pub mod wallhaven_service;
 pub mod credentials_service;

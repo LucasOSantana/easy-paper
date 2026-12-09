@@ -27,6 +27,10 @@ export const TauriService = {
     return invoke<AppConfig>("set_taskbar_transparent", { transparent });
   },
 
+  async setAccentFromWallpaper(enabled: boolean): Promise<AppConfig> {
+    return invoke<AppConfig>("set_accent_from_wallpaper_enabled", { enabled });
+  },
+
   async setAutoRotate(settings: AutoRotateConfig): Promise<AppConfig> {
     return invoke<AppConfig>("set_auto_rotate", { settings });
   },

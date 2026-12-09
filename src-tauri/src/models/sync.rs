@@ -10,6 +10,9 @@ use super::{AppConfig, AutoRotateConfig};
 pub struct SyncedSettings {
     pub shortcut: String,
     pub taskbar_transparent: bool,
+    /// Missing in files written before this option existed.
+    #[serde(default)]
+    pub accent_from_wallpaper: bool,
     pub auto_rotate: AutoRotateConfig,
     pub favorites: Vec<String>,
     /// Missing in files written before languages existed.
@@ -22,6 +25,7 @@ impl From<&AppConfig> for SyncedSettings {
         Self {
             shortcut: config.shortcut.clone(),
             taskbar_transparent: config.taskbar_transparent,
+            accent_from_wallpaper: config.accent_from_wallpaper,
             auto_rotate: config.auto_rotate.clone(),
             favorites: config.favorites.clone(),
             language: config.language.clone(),

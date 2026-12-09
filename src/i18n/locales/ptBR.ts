@@ -115,6 +115,9 @@ export const ptBR: Messages = {
       rotationOff: "Rotação automática desligada.",
       rotationFailed: "Não foi possível atualizar a rotação automática.",
       languageFailed: "Não foi possível trocar o idioma.",
+      accentOn: "O Windows agora tira a cor de destaque do seu papel de parede.",
+      accentOff: "A cor de destaque voltou a ser manual. A cor atual foi mantida.",
+      accentFailed: "Não foi possível atualizar a cor de destaque.",
     },
 
     update: {
@@ -276,7 +279,7 @@ export const ptBR: Messages = {
       subtitle: "Guarde uma cópia das suas configurações e favoritos e compartilhe entre seus PCs.",
       cardTitle: "Backup",
       cardDescription:
-        "Salve seu atalho, rotação, barra de tarefas, idioma e favoritos em uma pasta e restaure neste ou em outro PC.",
+        "Salve seu atalho, rotação, barra de tarefas, cor de destaque, idioma e favoritos em uma pasta e restaure neste ou em outro PC.",
       includeImages: "Incluir os papéis de parede",
       includeImagesNote:
         "Copia todos os papéis de parede para o backup. Ao restaurar, os que faltam na sua pasta são adicionados de volta.",
@@ -329,11 +332,15 @@ export const ptBR: Messages = {
 
     appearance: {
       title: "Aparência",
-      subtitle: "Escolha a aparência do Easy Paper e o idioma em que ele fala com você.",
+      subtitle: "Escolha a aparência do Easy Paper e do Windows, e o idioma em que o app fala com você.",
       languageTitle: "Idioma",
       languageDescription: "Usado em todas as janelas e no menu da bandeja. Vale na hora.",
       system: (name) => `Padrão do Windows (${name})`,
       systemPlain: "Padrão do Windows",
+      accentTitle: "Cor de destaque do papel de parede",
+      accentDescription:
+        "O Windows tira a cor de destaque (Iniciar, barra de tarefas, realces) do seu papel de parede e a atualiza sempre que ele muda.",
+      accentLabel: "Cor de destaque do papel de parede",
     },
   },
 };

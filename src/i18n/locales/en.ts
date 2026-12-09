@@ -118,6 +118,9 @@ export const en = {
       rotationOff: "Automatic rotation turned off.",
       rotationFailed: "Unable to update automatic rotation.",
       languageFailed: "Could not change the language.",
+      accentOn: "Windows will now take its accent color from your wallpaper.",
+      accentOff: "Accent color is back to manual. The current color was kept.",
+      accentFailed: "Unable to update the accent color.",
     },
 
     update: {
@@ -278,7 +281,7 @@ export const en = {
       subtitle: "Keep a copy of your settings and favorites, and share them between your PCs.",
       cardTitle: "Backup",
       cardDescription:
-        "Save your shortcut, rotation, taskbar, language and favorites to a folder, and restore them on this or another PC.",
+        "Save your shortcut, rotation, taskbar, accent color, language and favorites to a folder, and restore them on this or another PC.",
       includeImages: "Include wallpaper images",
       includeImagesNote: "Copies every wallpaper into the backup. Restoring adds back the ones missing from your folder.",
       export: "Export backup…",
@@ -327,11 +330,15 @@ export const en = {
 
     appearance: {
       title: "Appearance",
-      subtitle: "Choose how Easy Paper looks and which language it speaks.",
+      subtitle: "Choose how Easy Paper and Windows look, and which language the app speaks.",
       languageTitle: "Language",
       languageDescription: "Used in every window and in the tray menu. Applies right away.",
       system: (name: string) => `Windows default (${name})`,
       systemPlain: "Windows default",
+      accentTitle: "Accent Color from Wallpaper",
+      accentDescription:
+        "Windows picks its accent color (Start, taskbar, highlights) from your wallpaper and updates it every time the wallpaper changes.",
+      accentLabel: "Accent color from wallpaper",
     },
   },
 };

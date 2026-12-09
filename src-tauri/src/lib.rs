@@ -21,6 +21,7 @@ use services::rotation_service::{start_rotation_worker, RotationState, AUTOSTART
 use services::backup_service::save_original_wallpaper_once;
 use services::update_service::{check_on_startup, UpdateState};
 use services::sync_service::{start_sync_worker, SyncState};
+use services::accent_service::apply_saved_accent_from_wallpaper;
 use services::taskbar_service::{
     apply_saved_taskbar_transparency, set_taskbar_transparency, watch_explorer_restarts,
 };
@@ -46,6 +47,7 @@ pub fn run() {
             let app_handle = app.handle().clone();
             tauri::async_runtime::spawn_blocking(move || {
                 let _ = apply_saved_taskbar_transparency(&app_handle);
+                let _ = apply_saved_accent_from_wallpaper(&app_handle);
             });
 
             if let Some(window) = app.get_webview_window("main") {
@@ -120,6 +122,7 @@ pub fn run() {
             close_settings_window,
             open_folder_path,
             set_taskbar_transparent,
+            set_accent_from_wallpaper_enabled,
             search_wallhaven,
             download_wallhaven,
             set_auto_rotate,

@@ -20,6 +20,8 @@ export interface AppConfig {
   shortcut: string;
   images_path: string;
   taskbar_transparent: boolean;
+  /** Windows picks its accent color from the wallpaper. */
+  accent_from_wallpaper: boolean;
   auto_rotate: AutoRotateConfig;
   /** File names inside `images_path` marked as favorite. */
   favorites: string[];

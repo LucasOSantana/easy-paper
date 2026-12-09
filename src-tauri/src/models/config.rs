@@ -52,6 +52,9 @@ pub struct AppConfig {
     pub images_path: String,
     #[serde(default)]
     pub taskbar_transparent: bool,
+    /// Let Windows pick its accent color from the wallpaper.
+    #[serde(default)]
+    pub accent_from_wallpaper: bool,
     #[serde(default)]
     pub auto_rotate: AutoRotateConfig,
     /// Set after the first-run backup of the user's original wallpaper was
@@ -96,6 +99,7 @@ impl Default for AppConfig {
             shortcut: "super+j".to_string(),
             images_path: String::new(),
             taskbar_transparent: false,
+            accent_from_wallpaper: false,
             auto_rotate: AutoRotateConfig::default(),
             original_wallpaper_saved: false,
             favorites: Vec::new(),

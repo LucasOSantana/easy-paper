@@ -27,6 +27,7 @@ use crate::services::config_service::{
     get_images_directory, modify_config, modify_config_with_stamp, now_ms, SyncStamp,
 };
 use crate::services::rotation_service::reset_rotation_timer;
+use crate::services::accent_service::set_accent_from_wallpaper;
 use crate::services::taskbar_service::set_taskbar_transparency;
 use crate::services::thumbnail_service::list_image_files;
 use crate::state::ConfigState;
@@ -210,9 +211,21 @@ pub fn apply_synced_settings<R: Runtime>(
         }
     }
 
+    let mut accent_to_save = current.accent_from_wallpaper;
+    if incoming.accent_from_wallpaper != current.accent_from_wallpaper {
+        match set_accent_from_wallpaper(incoming.accent_from_wallpaper) {
+            Ok(()) => accent_to_save = incoming.accent_from_wallpaper,
+            Err(err) => warnings.push(crate::tr!(
+                en: format!("Accent color: {}", err),
+                pt: format!("Cor de destaque: {}", err),
+            )),
+        }
+    }
+
     modify_config_with_stamp(app, stamp, |config| {
         config.shortcut = shortcut_to_save;
         config.taskbar_transparent = taskbar_to_save;
+        config.accent_from_wallpaper = accent_to_save;
         config.auto_rotate = incoming.auto_rotate;
         config.favorites = incoming.favorites;
         if crate::i18n::SUPPORTED_SETTINGS.contains(&incoming.language.as_str()) {
@@ -611,6 +624,7 @@ mod tests {
         let settings = SyncedSettings {
             shortcut: "super+j".into(),
             taskbar_transparent: true,
+            accent_from_wallpaper: true,
             auto_rotate: AutoRotateConfig::default(),
             favorites: vec!["a.jpg".into()],
             language: "system".into(),

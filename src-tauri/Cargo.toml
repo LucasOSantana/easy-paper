@@ -1,6 +1,6 @@
 [package]
 name = "easy-paper"
-version = "1.4.0"
+version = "1.5.0"
 description = "A Tauri App"
 authors = ["you"]
 edition = "2024"
@@ -44,6 +44,7 @@ windows = { version = "0.62", features = [
     "Win32_Graphics_Gdi",
     "Win32_System_Com",
     "Win32_System_LibraryLoader",
+    "Win32_System_Registry",
     "Win32_System_SystemInformation",
     "Win32_UI_Shell",
     "Win32_UI_WindowsAndMessaging",
